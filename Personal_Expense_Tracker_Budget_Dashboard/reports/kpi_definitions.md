@@ -1,0 +1,12 @@
+# KPI Definitions
+- **Total Income:** sum of rows where transaction type is Income.
+- **Gross Expenses:** sum of rows where transaction type is Expense.
+- **Total Refunds:** sum of rows where transaction type is Refund.
+- **Net Expenses:** Gross Expenses minus Total Refunds.
+- **Net Savings:** Total Income minus Net Expenses.
+- **Savings Rate:** Net Savings / Total Income; guarded against zero income.
+- **Total Budget:** sum of budget allocations in selected period/categories.
+- **Budget Utilization:** Net Expenses / Total Budget.
+- **Budget Remaining:** Total Budget minus Net Expenses.
+- **Budget Breach:** net expenses strictly greater than budget.
+- **Uncategorized Amount:** net expense associated with Uncategorized transactions.

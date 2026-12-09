@@ -1,0 +1,7 @@
+Transaction_ID,Transaction_Date,Description,Category,Transaction_Type,Amount,Refund_Reference
+Q001,2025-04-01,Duplicate test,Food,Expense,250,
+Q001,2025-04-01,Duplicate test,Food,Expense,250,
+Q002,2025-04-03,Missing amount,Food,Expense,,
+Q003,bad-date,Invalid date,Transport,Expense,400,
+Q004,2025-04-05,Unknown merchant,Uncategorized,Expense,300,
+Q005,2025-04-06,Negative expense,Food,Expense,-50,

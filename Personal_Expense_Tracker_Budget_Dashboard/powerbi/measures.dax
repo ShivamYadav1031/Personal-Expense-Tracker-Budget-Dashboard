@@ -1,0 +1,24 @@
+-- Suggested Power BI measures (assuming FactTransactions and Budget table)
+Total Income =
+CALCULATE(SUM(FactTransactions[Amount]), FactTransactions[Transaction_Type] = "Income")
+
+Gross Expenses =
+CALCULATE(SUM(FactTransactions[Amount]), FactTransactions[Transaction_Type] = "Expense")
+
+Total Refunds =
+CALCULATE(SUM(FactTransactions[Amount]), FactTransactions[Transaction_Type] = "Refund")
+
+Net Expenses = [Gross Expenses] - [Total Refunds]
+
+Net Savings = [Total Income] - [Net Expenses]
+
+Savings Rate = DIVIDE([Net Savings], [Total Income], 0)
+
+Total Budget = SUM(FactBudget[Budget_Amount])
+
+Budget Remaining = [Total Budget] - [Net Expenses]
+
+Budget Utilization = DIVIDE([Net Expenses], [Total Budget], 0)
+
+Budget Breach Flag =
+IF([Net Expenses] > [Total Budget], "Budget Breached", "Within Budget")
